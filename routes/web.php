@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\LoanController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +26,11 @@ Route::middleware('auth')->group(function () {
     Route::middleware(AdminOnly::class)->group(function () {
         Route::resource('categories', CategoryController::class)->except(['create', 'show']);
         Route::resource('items', ItemController::class)->except(['index', 'show']);
+        Route::resource('members', MemberController::class)->except(['create', 'show']);
+        Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
+        Route::post('/loans', [LoanController::class, 'store'])->name('loans.store');
+        Route::patch('/loans/{loan}/return', [LoanController::class, 'giveBack'])->name('loans.return');
+        Route::patch('/fines/{fine}/pay', [LoanController::class, 'pay'])->name('fines.pay');
     });
 });
 
