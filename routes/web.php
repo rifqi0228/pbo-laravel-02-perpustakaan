@@ -5,6 +5,7 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
 use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
 
@@ -12,9 +13,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [ReportController::class, 'dashboard'])
+    ->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -31,6 +31,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/loans', [LoanController::class, 'store'])->name('loans.store');
         Route::patch('/loans/{loan}/return', [LoanController::class, 'giveBack'])->name('loans.return');
         Route::patch('/fines/{fine}/pay', [LoanController::class, 'pay'])->name('fines.pay');
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     });
 });
 
