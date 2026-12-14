@@ -66,6 +66,20 @@ class PerpustakaanTest extends TestCase
         $this->assertDatabaseHas('fines', ['loan_id' => $loan->id, 'amount' => 2000]);
     }
 
+    public function test_hanya_pinjaman_selesai_yang_bisa_dihapus(): void
+    {
+        $service = app(LoanService::class);
+        $loan = $service->borrow($this->member(), $this->item());
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)->delete("/loans/{$loan->id}")->assertSessionHas('error');
+        $this->assertDatabaseHas('loans', ['id' => $loan->id]);
+
+        $service->giveBack($loan);
+        $this->actingAs($admin)->delete("/loans/{$loan->id}")->assertSessionHas('success');
+        $this->assertDatabaseMissing('loans', ['id' => $loan->id]);
+    }
+
     public function test_antrean_menjadi_siap_setelah_pengembalian(): void
     {
         $service = app(LoanService::class);

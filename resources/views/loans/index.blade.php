@@ -26,7 +26,7 @@
 
         <div class="overflow-x-auto bg-white rounded shadow">
             <table class="w-full text-left">
-                <tr><th class="p-2">Anggota</th><th class="p-2">Koleksi</th><th class="p-2">Pinjam</th><th class="p-2">Jatuh tempo</th><th class="p-2">Kembali</th><th class="p-2">Denda</th></tr>
+                <tr><th class="p-2">Anggota</th><th class="p-2">Koleksi</th><th class="p-2">Pinjam</th><th class="p-2">Jatuh tempo</th><th class="p-2">Kembali</th><th class="p-2">Denda</th><th class="p-2">Aksi</th></tr>
                 @forelse ($loans as $loan)
                     <tr class="border-t">
                         <td class="p-2">{{ $loan->member->name }}</td>
@@ -58,9 +58,19 @@
                                 -
                             @endif
                         </td>
+                        <td class="p-2">
+                            @if ($loan->returned_at && (! $loan->fine || $loan->fine->is_paid))
+                                <form method="POST" action="{{ route('loans.destroy', $loan) }}" onsubmit="return confirm('Hapus riwayat ini?')">
+                                    @csrf @method('DELETE')
+                                    <button class="text-red-700">Hapus</button>
+                                </form>
+                            @else
+                                -
+                            @endif
+                        </td>
                     </tr>
                 @empty
-                    <tr><td class="p-2" colspan="6">Belum ada peminjaman.</td></tr>
+                    <tr><td class="p-2" colspan="7">Belum ada peminjaman.</td></tr>
                 @endforelse
             </table>
         </div>

@@ -18,7 +18,7 @@ Aplikasi web berbasis Laravel untuk mengelola koleksi buku dan jurnal, anggota, 
 - Login terpisah: Admin di `/admin/login`, User di `/login`; logout dan pembatasan hak akses
 - Logo sendiri di `public/logo.svg`
 - Dashboard statistik
-- CRUD kategori, koleksi, dan anggota; pencatatan peminjaman
+- CRUD kategori, koleksi, anggota, dan peminjaman (hapus hanya untuk yang sudah selesai)
 - Pencarian dan filter koleksi, anggota, dan status peminjaman
 - Pengembalian dan denda otomatis (buku Rp1.000/hari, jurnal Rp2.000/hari)
 - Batas 3 pinjaman aktif per anggota

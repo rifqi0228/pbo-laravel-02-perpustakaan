@@ -57,6 +57,17 @@ class LoanController extends Controller
         return back()->with('success', 'Koleksi dikembalikan.');
     }
 
+    public function destroy(Loan $loan)
+    {
+        try {
+            $this->service->delete($loan);
+        } catch (LoanException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', 'Riwayat peminjaman dihapus.');
+    }
+
     public function pay(Fine $fine)
     {
         $fine->update(['is_paid' => true]);

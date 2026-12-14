@@ -26,4 +26,4 @@ File baru: `public/logo.svg`, `tests/Feature/LoginRoleTest.php`, dan laporan ini
 Middleware `AdminOnly` menolak User di URL admin (403). Tamu diarahkan ke login. Registrasi selalu menghasilkan role user.
 
 ## Pengujian
-`php artisan test`: 36 tes lolos, termasuk 6 tes login dan role. Struktur database tidak diubah.
+`php artisan test`: 37 tes lolos, termasuk 6 tes login dan role. Ditambahkan juga hapus riwayat peminjaman yang sudah selesai. Struktur database tidak diubah.

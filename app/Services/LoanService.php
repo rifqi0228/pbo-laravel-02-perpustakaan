@@ -6,6 +6,7 @@ use App\Domain\BookFineCalculator;
 use App\Domain\JournalFineCalculator;
 use App\Exceptions\AlreadyReturnedException;
 use App\Exceptions\LoanLimitException;
+use App\Exceptions\LoanNotDeletableException;
 use App\Exceptions\StockEmptyException;
 use App\Interfaces\FineCalculatorInterface;
 use App\Models\Item;
@@ -98,6 +99,17 @@ final class LoanService
 
             return $loan;
         });
+    }
+
+    // Riwayat hanya boleh dihapus kalau urusannya sudah selesai.
+    public function delete(Loan $loan): void
+    {
+        if ($loan->returned_at === null || ($loan->fine && ! $loan->fine->is_paid)) {
+            throw new LoanNotDeletableException();
+        }
+
+        $loan->delete();
+        $this->logActivity("Peminjaman #{$loan->id} dihapus");
     }
 
     private function calculatorFor(Item $item): FineCalculatorInterface

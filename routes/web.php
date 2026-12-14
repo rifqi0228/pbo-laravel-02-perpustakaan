@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
         Route::post('/loans', [LoanController::class, 'store'])->name('loans.store');
         Route::patch('/loans/{loan}/return', [LoanController::class, 'giveBack'])->name('loans.return');
+        Route::delete('/loans/{loan}', [LoanController::class, 'destroy'])->name('loans.destroy');
         Route::patch('/fines/{fine}/pay', [LoanController::class, 'pay'])->name('fines.pay');
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
         Route::resource('reservations', ReservationController::class)->only(['index', 'store', 'destroy']);
