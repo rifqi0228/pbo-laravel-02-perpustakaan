@@ -11,7 +11,9 @@ use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : view('auth.login', ['role' => 'user']);
 });
 
 Route::get('/dashboard', [ReportController::class, 'dashboard'])
@@ -25,6 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/items', [ItemController::class, 'index'])->name('items.index');
 
     Route::middleware(AdminOnly::class)->group(function () {
+        Route::get('/admin/dashboard', [ReportController::class, 'dashboard'])->name('admin.dashboard');
+
         Route::resource('categories', CategoryController::class)->except(['create', 'show']);
         Route::resource('items', ItemController::class)->except(['index', 'show']);
         Route::resource('members', MemberController::class)->except(['create', 'show']);

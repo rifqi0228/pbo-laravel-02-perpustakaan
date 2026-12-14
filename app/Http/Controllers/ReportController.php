@@ -13,6 +13,11 @@ class ReportController extends Controller
 
     public function dashboard(Request $request)
     {
+        // Admin yang membuka /dashboard diarahkan ke dashboard Admin.
+        if ($request->user()->isAdmin() && $request->routeIs('dashboard')) {
+            return redirect()->route('admin.dashboard')->with('status', session('status'));
+        }
+
         return view('dashboard', [
             'summary' => $request->user()->isAdmin() ? $this->reports->summary() : [],
         ]);

@@ -1,8 +1,13 @@
 <x-guest-layout>
+    <div class="text-center mb-6">
+        <h1 class="text-xl font-bold">Perpustakaan Digital</h1>
+        <p class="text-sm text-gray-600">{{ $role === 'admin' ? 'Login Admin' : 'Login User' }}</p>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route($role === 'admin' ? 'admin.login' : 'login') }}">
         @csrf
 
         <!-- Email Address -->
@@ -44,4 +49,14 @@
             </x-primary-button>
         </div>
     </form>
+
+    <div class="mt-6 border-t pt-4 text-center text-sm">
+        @if ($role === 'admin')
+            <a class="underline" href="{{ route('login') }}">Masuk sebagai User</a>
+        @else
+            <a class="underline" href="{{ route('register') }}">Daftar akun baru</a>
+            <span class="mx-2">|</span>
+            <a class="underline" href="{{ route('admin.login') }}">Masuk sebagai Admin</a>
+        @endif
+    </div>
 </x-guest-layout>

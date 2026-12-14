@@ -1,6 +1,7 @@
 <x-app-layout>
     <div class="max-w-5xl mx-auto p-6 space-y-4">
         <h1 class="text-2xl font-bold">Perpustakaan Digital</h1>
+        <p>Masuk sebagai: <strong>{{ auth()->user()->isAdmin() ? 'Admin' : 'User' }}</strong></p>
 
         <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
             @foreach ($summary as $label => $value)
