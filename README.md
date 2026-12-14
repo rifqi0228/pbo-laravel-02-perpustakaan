@@ -15,7 +15,8 @@ Aplikasi web berbasis Laravel untuk mengelola koleksi buku dan jurnal, anggota, 
 - Asisten AI (Claude) sebagai bantuan penulisan kode
 
 ## Fitur
-- Login, logout, dan 2 role (Admin dan User)
+- Login terpisah: Admin di `/admin/login`, User di `/login`; logout dan pembatasan hak akses
+- Logo sendiri di `public/logo.svg`
 - Dashboard statistik
 - CRUD kategori, koleksi, dan anggota; pencatatan peminjaman
 - Pencarian dan filter koleksi, anggota, dan status peminjaman
@@ -29,7 +30,7 @@ Aplikasi web berbasis Laravel untuk mengelola koleksi buku dan jurnal, anggota, 
 |---|---|---|---|
 | 1-2 | Class dan Object | Book, Journal, BookFineCalculator, JournalFineCalculator, ReportService | app/Domain, app/Services |
 | 3 | Property dan Method | LibraryItem | app/Domain/LibraryItem.php |
-| 4 | Constructor | LibraryItem, LoanService | app/Domain, app/Services |
+| 4 | Constructor dan Destructor | LibraryItem, LoanService | app/Domain, app/Services |
 | 5 | Encapsulation | LibraryItem (private/protected, getter/setter) | app/Domain/LibraryItem.php |
 | 6 | Inheritance | Book, Journal extends LibraryItem | app/Domain |
 | 7 | Polymorphism | getLoanDays(), getType(), calculate() | app/Domain |

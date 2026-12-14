@@ -14,6 +14,7 @@ use App\Models\Member;
 use App\Models\Reservation;
 use App\Traits\LogsActivity;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 final class LoanService
 {
@@ -21,8 +22,18 @@ final class LoanService
 
     private const MAX_ACTIVE_LOANS = 3;
 
+    private int $processed = 0;
+
     public function __construct(private ReservationService $reservations)
     {
+    }
+
+    // Destructor: dijalankan saat objek service selesai dipakai.
+    public function __destruct()
+    {
+        if ($this->processed > 0 && Log::getFacadeRoot()) {
+            $this->logActivity("Service selesai, {$this->processed} transaksi diproses");
+        }
     }
 
     public function borrow(Member $member, Item $item): Loan
@@ -53,6 +64,7 @@ final class LoanService
             $item->decrement('stock');
             Reservation::where('member_id', $member->id)->where('item_id', $item->id)
                 ->whereIn('status', ['waiting', 'ready'])->update(['status' => 'done']);
+            $this->processed++;
             $this->logActivity("Peminjaman #{$loan->id} dibuat");
 
             return $loan;
@@ -81,6 +93,7 @@ final class LoanService
                 ]);
             }
 
+            $this->processed++;
             $this->logActivity("Peminjaman #{$loan->id} dikembalikan");
 
             return $loan;
