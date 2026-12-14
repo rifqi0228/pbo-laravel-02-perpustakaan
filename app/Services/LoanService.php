@@ -11,6 +11,7 @@ use App\Interfaces\FineCalculatorInterface;
 use App\Models\Item;
 use App\Models\Loan;
 use App\Models\Member;
+use App\Models\Reservation;
 use App\Traits\LogsActivity;
 use Illuminate\Support\Facades\DB;
 
@@ -20,13 +21,21 @@ final class LoanService
 
     private const MAX_ACTIVE_LOANS = 3;
 
+    public function __construct(private ReservationService $reservations)
+    {
+    }
+
     public function borrow(Member $member, Item $item): Loan
     {
         return DB::transaction(function () use ($member, $item) {
             $item = Item::lockForUpdate()->findOrFail($item->id);
             $domain = $item->toDomain();
 
-            if (! $domain->isAvailable()) {
+            $hasReady = Reservation::where('member_id', $member->id)
+                ->where('item_id', $item->id)->where('status', 'ready')->exists();
+
+            // Stok yang sudah disiapkan untuk antrean tidak boleh diambil anggota lain.
+            if (! $domain->isAvailable() || (! $hasReady && $item->stock <= $this->reservations->readyCount($item))) {
                 throw new StockEmptyException();
             }
 
@@ -42,6 +51,8 @@ final class LoanService
             ]);
 
             $item->decrement('stock');
+            Reservation::where('member_id', $member->id)->where('item_id', $item->id)
+                ->whereIn('status', ['waiting', 'ready'])->update(['status' => 'done']);
             $this->logActivity("Peminjaman #{$loan->id} dibuat");
 
             return $loan;
@@ -59,6 +70,7 @@ final class LoanService
 
             $loan->update(['returned_at' => today()]);
             $loan->item->increment('stock');
+            $this->reservations->promoteNext($loan->item->fresh());
 
             $daysLate = max(0, (int) $loan->due_at->diffInDays(today(), false));
 

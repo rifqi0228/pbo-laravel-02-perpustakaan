@@ -17,6 +17,7 @@
             <a class="block p-4 bg-white rounded shadow" href="{{ route('members.index') }}">Kelola Anggota</a>
             <a class="block p-4 bg-white rounded shadow" href="{{ route('loans.index') }}">Peminjaman dan Denda</a>
             <a class="block p-4 bg-white rounded shadow" href="{{ route('reports.index') }}">Laporan</a>
+            <a class="block p-4 bg-white rounded shadow" href="{{ route('reservations.index') }}">Antrean Reservasi</a>
         @endif
     </div>
 </x-app-layout>

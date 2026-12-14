@@ -6,6 +6,7 @@ use App\Http\Controllers\LoanController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReservationController;
 use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/loans/{loan}/return', [LoanController::class, 'giveBack'])->name('loans.return');
         Route::patch('/fines/{fine}/pay', [LoanController::class, 'pay'])->name('fines.pay');
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::resource('reservations', ReservationController::class)->only(['index', 'store', 'destroy']);
     });
 });
 
