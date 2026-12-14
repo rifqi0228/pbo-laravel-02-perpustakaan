@@ -26,6 +26,15 @@ abstract class LibraryItem
         return $this->stock;
     }
 
+    public function setStock(int $stock): void
+    {
+        if ($stock < 0) {
+            throw new \InvalidArgumentException('Stok tidak boleh negatif.');
+        }
+
+        $this->stock = $stock;
+    }
+
     public function isAvailable(): bool
     {
         return $this->stock > 0;

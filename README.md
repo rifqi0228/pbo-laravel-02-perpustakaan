@@ -1,66 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Perpustakaan Digital
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis Laravel untuk mengelola koleksi buku dan jurnal, anggota, peminjaman, pengembalian, denda, dan antrean reservasi.
 
-## About Laravel
+## Identitas Mahasiswa
+- Nama: Muhammad Rifqi
+- NPM: 2025606601002
+- Kelas: PBO - A
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi
+- PHP 8.5.12
+- Laravel 12.77.0
+- MariaDB 10.4.32 (XAMPP)
+- Laravel Breeze (autentikasi) dan Tailwind CSS
+- Asisten AI (Claude) sebagai bantuan penulisan kode
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur
+- Login, logout, dan 2 role (Admin dan User)
+- Dashboard statistik
+- CRUD kategori, koleksi, dan anggota; pencatatan peminjaman
+- Pencarian dan filter koleksi, anggota, dan status peminjaman
+- Pengembalian dan denda otomatis (buku Rp1.000/hari, jurnal Rp2.000/hari)
+- Batas 3 pinjaman aktif per anggota
+- Laporan peminjaman per rentang tanggal
+- **Fitur unik:** antrean reservasi otomatis saat stok habis
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Pemetaan 14 Materi PBO
+| No | Konsep | Class | Lokasi |
+|---|---|---|---|
+| 1-2 | Class dan Object | Book, Journal, BookFineCalculator, JournalFineCalculator, ReportService | app/Domain, app/Services |
+| 3 | Property dan Method | LibraryItem | app/Domain/LibraryItem.php |
+| 4 | Constructor | LibraryItem, LoanService | app/Domain, app/Services |
+| 5 | Encapsulation | LibraryItem (private/protected, getter/setter) | app/Domain/LibraryItem.php |
+| 6 | Inheritance | Book, Journal extends LibraryItem | app/Domain |
+| 7 | Polymorphism | getLoanDays(), getType(), calculate() | app/Domain |
+| 8 | Abstraction | abstract LibraryItem | app/Domain/LibraryItem.php |
+| 9 | Interface | FineCalculatorInterface | app/Interfaces |
+| 10 | Trait dan Final | LogsActivity, final LoanService | app/Traits, app/Services |
+| 11 | Exception Handling | LoanException dan turunannya; try-catch di controller | app/Exceptions, app/Http/Controllers |
+| 12 | Relasi Objek dan Database | Category, Item, Member, Loan, Fine, Reservation | app/Models |
+| 13 | MVC dan Service Layer | LoanService, ReservationService, ReportService | app/Services, app/Http/Controllers, resources/views |
+| 14 | Testing dan Publikasi | PerpustakaanTest | tests/Feature |
 
-## Learning Laravel
+## Instalasi
+1. Nyalakan Apache dan MySQL di XAMPP, lalu buat database `perpustakaan`.
+2. Jalankan:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+git clone https://github.com/rifqi0228/pbo-laravel-02-perpustakaan.git
+cd pbo-laravel-02-perpustakaan
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+3. Di `.env`, atur `DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=perpustakaan`, `DB_USERNAME=root`, `DB_PASSWORD=` (hilangkan tanda `#`).
+4. Jalankan:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan migrate
+npm run build
+php artisan serve
+```
 
-## Laravel Sponsors
+5. Register akun, lalu jadikan admin lewat phpMyAdmin:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'email-kamu';
+```
 
-### Premium Partners
+Testing: `php artisan test`
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Screenshot
+![Dashboard](screenshots/dashboard.jpg)
+![Koleksi](screenshots/koleksi.jpg)
+![Peminjaman](screenshots/peminjaman.jpg)
+![Reservasi](screenshots/reservasi.jpg)
+![Laporan](screenshots/laporan.jpg)
+![Testing](screenshots/testing.jpg)
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Video Demonstrasi
+Link YouTube: (diisi setelah video diunggah)
