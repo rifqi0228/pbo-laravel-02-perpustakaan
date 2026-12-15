@@ -5,7 +5,9 @@ Aplikasi web berbasis Laravel untuk mengelola koleksi buku dan jurnal, anggota, 
 ## Identitas Mahasiswa
 - Nama: Muhammad Rifqi
 - NPM: 2025606601002
-- Kelas: PBO - A
+- Kelas: A
+- Semester: 3
+- Dosen Pengampu: BASKORO, M.T.I
 
 ## Teknologi
 - PHP 8.5.12
@@ -82,3 +84,4 @@ Testing: `php artisan test`
 
 ## Video Demonstrasi
 Link YouTube: (diisi setelah video diunggah)
+Link Git Hub: https://github.com/rifqi0228/pbo-laravel-02-perpustakaan
