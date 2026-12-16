@@ -83,5 +83,5 @@ Testing: `php artisan test`
 ![Testing](screenshots/testing.jpg)
 
 ## Video Demonstrasi
-Link YouTube: (diisi setelah video diunggah)
+Link YouTube: https://youtu.be/mqSfNQnNqrk?is=4aEgoqWcK-jtv-7c
 Link Git Hub: https://github.com/rifqi0228/pbo-laravel-02-perpustakaan
